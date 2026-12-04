@@ -28,7 +28,7 @@ const AdditionalProjects = ({ projects, startIndex }) => {
         <IconBox>
           <FaFolderOpen aria-hidden='true' />
         </IconBox>
-        <Badge>{t('projects-section.more-badge')}</Badge>
+        <Badge $tone='neutral'>{t('projects-section.more-badge')}</Badge>
       </StyledProjectTop>
       <h3>{t('projects-section.additional-title')}</h3>
       <p>{t('projects-section.additional-subtitle')}</p>

@@ -1,115 +1,168 @@
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
-import { cardStyles, hoverLift } from '../UI/StyledUI';
+import { labelStyles } from '../UI/StyledUI';
 
+// Résumé layout: each role is a row under a hairline, with dates and company
+// in a narrow left column and the detail on the right.
 export const StyledExperienceList = styled.ol`
-  max-width: 900px;
-  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
 `;
 
-export const StyledExperienceCard = styled(motion.li)`
-  ${cardStyles}
-  ${hoverLift('2px')}
-  padding: 2rem;
-
-  & + & {
-    margin-top: 2rem;
-  }
+export const StyledExperienceItem = styled(motion.li)`
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 3rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--border);
 
   h4 {
+    ${labelStyles}
     margin-bottom: 1rem;
-    font-size: 1.375rem;
   }
 
-  @media ${({ theme }) => theme.bp.mobile} {
-    padding: 1.5rem;
-  }
-`;
-
-export const StyledExperienceHeader = styled.div`
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-
-  h3 {
-    margin-bottom: 0.5rem;
-    font-size: 1.875rem;
+  @media ${({ theme }) => theme.bp.laptop} {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 2rem;
   }
 
   @media ${({ theme }) => theme.bp.tablet} {
-    flex-direction: column;
-    gap: 0.75rem;
-
-    h3 {
-      font-size: 1.5rem;
-    }
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2.5rem 0;
   }
 `;
 
-export const StyledCompany = styled.p`
-  color: var(--primary);
-  font-weight: 600;
+export const StyledExperienceMeta = styled.div`
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+
+  @media ${({ theme }) => theme.bp.tablet} {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
 `;
 
 export const StyledPeriod = styled.p`
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+
+  span {
+    white-space: nowrap;
+  }
+`;
+
+export const StyledCompany = styled.p`
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+
+  @media ${({ theme }) => theme.bp.tablet} {
+    margin-bottom: 0;
+  }
+`;
+
+export const StyledExperienceBody = styled.div`
+  h3 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  }
 `;
 
 export const StyledSummary = styled.p`
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
 `;
 
 export const StyledMetrics = styled.dl`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
 
   div {
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
-    padding: 1rem;
-    border-radius: 0.5rem;
-    background-color: var(--surface-muted);
-    text-align: center;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--card-bg);
   }
 
   dd {
-    margin-bottom: 0.25rem;
-    color: var(--primary);
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.3;
+    margin-bottom: 0.2rem;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
 
   dt {
     color: var(--text-muted);
     font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  /* On phones each figure becomes a row: value, then its label. */
+  @media ${({ theme }) => theme.bp.mobile} {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+
+    div {
+      flex-direction: row-reverse;
+      align-items: baseline;
+      gap: 0.875rem;
+      padding: 0.75rem 1rem;
+    }
+
+    dd {
+      flex-shrink: 0;
+      min-width: 4.5rem;
+      margin-bottom: 0;
+      font-size: 1.375rem;
+    }
   }
 `;
 
 export const StyledHighlights = styled.ul`
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 
   li {
     position: relative;
     padding-left: 1.5rem;
-    color: var(--text);
+    color: var(--text-body);
+    font-size: 0.9875rem;
   }
 
   li + li {
     margin-top: 0.75rem;
   }
 
+  /* Short accent dash in front of each highlight. */
   li::before {
-    content: '▸';
+    content: '';
     position: absolute;
     left: 0;
-    color: var(--primary);
-    font-weight: 700;
+    top: calc(0.8em - 1px);
+    width: 0.625rem;
+    height: 2px;
+    background-color: var(--primary);
   }
 `;

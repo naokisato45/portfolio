@@ -10,7 +10,7 @@ import {
 } from '../../styles/Projects/StyledProjects';
 import { fadeUp } from '../../utils/animations';
 
-const ProjectCard = ({ project, description, featured }) => {
+const ProjectCard = ({ project, description }) => {
   const { t } = useTranslation();
   const {
     title,
@@ -23,7 +23,7 @@ const ProjectCard = ({ project, description, featured }) => {
   const primaryLink = livelink || repository;
 
   return (
-    <StyledProjectCard $featured={featured} variants={fadeUp}>
+    <StyledProjectCard variants={fadeUp}>
       <StyledProjectMedia
         href={primaryLink}
         target='_blank'
@@ -40,7 +40,7 @@ const ProjectCard = ({ project, description, featured }) => {
               <Icon aria-hidden='true' />
             </IconBox>
           )}
-          <Badge $tone={livelink ? 'success' : 'primary'}>
+          <Badge $tone={livelink ? 'success' : 'neutral'}>
             {livelink
               ? t('projects-section.badge-live')
               : t('projects-section.badge-code')}

@@ -1,4 +1,18 @@
 import {
+  FaBoxesStacked,
+  FaBrain,
+  FaChartLine,
+  FaCloud,
+  FaDatabase,
+  FaDiagramProject,
+  FaGears,
+  FaLaptopCode,
+  FaMagnifyingGlass,
+  FaPlug,
+  FaRobot,
+  FaScrewdriverWrench,
+} from 'react-icons/fa6';
+import {
   SiApachekafka,
   SiDocker,
   SiGo,
@@ -21,22 +35,22 @@ export const skillGroups = [
     items: [
       {
         id: 'llm',
-        emoji: '🤖',
+        Icon: FaRobot,
         tools: ['GPT-4o', 'Claude', 'Gemini', 'LangGraph', 'MCP'],
       },
       {
         id: 'rag',
-        emoji: '🔍',
+        Icon: FaMagnifyingGlass,
         tools: ['LlamaIndex', 'Azure AI Search', 'Pinecone', 'Elasticsearch'],
       },
       {
         id: 'dl',
-        emoji: '🧠',
+        Icon: FaBrain,
         tools: ['PyTorch', 'TensorFlow', 'BERT', 'Hugging Face'],
       },
       {
         id: 'mlops',
-        emoji: '📊',
+        Icon: FaChartLine,
         tools: ['MLflow', 'Azure ML', 'vLLM', 'Power BI'],
       },
     ],
@@ -46,20 +60,24 @@ export const skillGroups = [
     items: [
       {
         id: 'pipelines',
-        emoji: '🔄',
+        Icon: FaDiagramProject,
         tools: ['Apache Airflow', 'dbt', 'BigQuery', 'Pub/Sub'],
       },
       {
         id: 'databases',
-        emoji: '🗄️',
+        Icon: FaDatabase,
         tools: ['PostgreSQL', 'MongoDB', 'Redis', 'Pinecone'],
       },
       {
         id: 'cloud',
-        emoji: '☁️',
+        Icon: FaCloud,
         tools: ['Google Cloud', 'Azure', 'AWS', 'Cloud Run'],
       },
-      { id: 'containers', emoji: '📦', tools: ['Docker', 'Kubernetes', 'GKE'] },
+      {
+        id: 'containers',
+        Icon: FaBoxesStacked,
+        tools: ['Docker', 'Kubernetes', 'GKE'],
+      },
     ],
   },
   {
@@ -67,18 +85,18 @@ export const skillGroups = [
     items: [
       {
         id: 'backend',
-        emoji: '⚙️',
+        Icon: FaGears,
         tools: ['Python', 'Go', 'Node.js', 'FastAPI', 'Express'],
       },
       {
         id: 'frontend',
-        emoji: '⚛️',
+        Icon: FaLaptopCode,
         tools: ['React', 'Next.js', 'Tailwind CSS'],
       },
-      { id: 'apis', emoji: '🔌', tools: ['REST', 'GraphQL', 'gRPC', 'Kafka'] },
+      { id: 'apis', Icon: FaPlug, tools: ['REST', 'GraphQL', 'gRPC', 'Kafka'] },
       {
         id: 'devops',
-        emoji: '🛠️',
+        Icon: FaScrewdriverWrench,
         tools: ['GitHub Actions', 'Jenkins', 'Git', 'CI/CD'],
       },
     ],

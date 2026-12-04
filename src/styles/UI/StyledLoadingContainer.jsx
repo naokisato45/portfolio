@@ -8,5 +8,5 @@ export const StyledLoadingContainer = styled.div`
   text-align: center;
   font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI',
     sans-serif;
-  color: #64748b;
+  color: #7a7f88;
 `;

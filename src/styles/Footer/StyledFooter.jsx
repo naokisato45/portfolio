@@ -1,37 +1,66 @@
 import styled from 'styled-components';
+import Hanko from '../../components/UI/Hanko';
 
+// The bottom padding clears the fixed back-to-top button (its offset plus its
+// 2.75rem height, plus 1rem), so it never covers the last row of links.
 export const StyledFooter = styled.footer`
-  padding: 2rem 0;
+  padding: 3.5rem 0 5.25rem;
   background-color: var(--footer-bg);
-  color: #ffffff;
+  color: #f2f0eb;
+
+  @media ${({ theme }) => theme.bp.mobile} {
+    padding-bottom: 4.75rem;
+  }
+
+  @media print {
+    padding-bottom: 2rem;
+  }
 `;
 
 export const StyledFooterTop = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
 
   h2 {
-    margin-bottom: 0.25rem;
-    color: #ffffff;
-    font-size: 1.875rem;
+    margin-bottom: 0.35rem;
+    color: #f2f0eb;
+    font-size: 1.75rem;
   }
 
   p {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(242, 240, 235, 0.6);
+    font-size: 0.9375rem;
   }
 
   @media ${({ theme }) => theme.bp.tablet} {
     flex-direction: column;
-    text-align: center;
+    align-items: flex-start;
   }
+`;
+
+// Name and tagline with the personal seal stamped beside them.
+export const StyledFooterSignature = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+`;
+
+// Seal-ink vermilion, a little redder than the accent; the footer is dark in
+// both themes, so one colour works for both.
+export const StyledHanko = styled(Hanko)`
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: #e25b3a;
+  rotate: -8deg;
 `;
 
 export const StyledFooterLinks = styled.ul`
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
 
   a {
     display: flex;
@@ -39,16 +68,17 @@ export const StyledFooterLinks = styled.ul`
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    transition: background-color 0.3s ease, translate 0.3s ease;
+    border: 1px solid rgba(242, 240, 235, 0.16);
+    border-radius: var(--radius-sm);
+    color: rgba(242, 240, 235, 0.8);
+    transition: border-color 0.2s ease, color 0.2s ease,
+      background-color 0.2s ease;
   }
 
   a:hover {
+    border-color: var(--primary);
     background-color: var(--primary);
-    color: #ffffff;
-    translate: 0 -2px;
+    color: var(--on-primary);
   }
 
   svg {
@@ -58,12 +88,37 @@ export const StyledFooterLinks = styled.ul`
 `;
 
 export const StyledFooterBottom = styled.div`
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(242, 240, 235, 0.1);
 
   p {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.9375rem;
+    color: rgba(242, 240, 235, 0.5);
+    font-size: 0.8125rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  ul a {
+    color: rgba(242, 240, 235, 0.65);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  ul a:hover {
+    color: #f2f0eb;
+  }
+
+  @media ${({ theme }) => theme.bp.tablet} {
+    flex-direction: column-reverse;
+    align-items: flex-start;
   }
 `;

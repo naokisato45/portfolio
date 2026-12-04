@@ -16,6 +16,9 @@ i18n
   .init({
     supportedLngs: ['en', 'ja'],
     fallbackLng: 'en',
+    // Both languages load up front: the business card on the About profile
+    // is always in Japanese, and switching language then needs no request.
+    preload: ['en', 'ja'],
     detection: {
       order: ['path', 'cookie', 'htmlTag', 'localStorage', 'subdomain'],
       caches: ['cookie'],

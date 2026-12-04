@@ -5,12 +5,11 @@ import { cardStyles, hoverLift } from '../UI/StyledUI';
 export const StyledRecommendationGrid = styled(motion.ul)`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
+  gap: 1.5rem;
 
   @media ${({ theme }) => theme.bp.laptop} {
     grid-template-columns: 1fr;
     max-width: 760px;
-    margin: 0 auto;
   }
 `;
 
@@ -19,7 +18,7 @@ export const StyledRecommendationCard = styled(motion.li)`
   ${hoverLift()}
   display: flex;
   flex-direction: column;
-  padding: 2rem;
+  padding: 2.25rem;
 
   @media ${({ theme }) => theme.bp.mobile} {
     padding: 1.5rem;
@@ -28,25 +27,24 @@ export const StyledRecommendationCard = styled(motion.li)`
 
 export const StyledRecommendationTop = styled.div`
   display: flex;
-  justify-content: flex-end;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 
   > svg {
-    width: 2rem;
-    height: 2rem;
+    width: 1.5rem;
+    height: 1.5rem;
     color: var(--primary);
-    opacity: 0.25;
   }
 `;
 
 export const StyledRecommendationQuote = styled.blockquote`
   flex: 1;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
 
   p {
-    color: var(--text-body);
-    font-size: 1rem;
-    line-height: 1.75;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.7;
     font-style: ${({ lang }) => (lang === 'ja' ? 'normal' : 'italic')};
   }
 `;
@@ -64,13 +62,14 @@ export const StyledRecommendationAvatar = styled.span`
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   overflow: hidden;
-  border: 2px solid var(--primary);
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
-  background: var(--gradient);
-  color: #ffffff;
+  background-color: var(--surface-muted);
+  color: var(--text);
+  font-size: 0.875rem;
   font-weight: 600;
 
   img {
@@ -85,13 +84,13 @@ export const StyledRecommendationCredentials = styled.div`
   min-width: 0;
 
   h4 {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
 
   span {
     display: block;
     color: var(--text-muted);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
 `;
 
@@ -100,21 +99,20 @@ export const StyledProfileLink = styled.a`
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background-color: var(--tag-bg);
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  transition: background-color 0.2s ease, color 0.2s ease, translate 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
 
   svg {
-    width: 1.1rem;
-    height: 1.1rem;
+    width: 1rem;
+    height: 1rem;
   }
 
   &:hover {
-    background-color: var(--primary);
-    color: #ffffff;
-    translate: 0 -2px;
+    border-color: var(--primary);
+    color: var(--primary);
   }
 `;

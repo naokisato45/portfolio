@@ -44,7 +44,11 @@
     "menu-label": "メニュー"
   },
   "hero": {
-    "greeting": "こんにちは、",
+    "greetings": {
+      "morning": "おはようございます、",
+      "afternoon": "こんにちは、",
+      "evening": "こんばんは、"
+    },
     "name": "サトウ　ナオキ",
     "roles": [
       "シニアソフトウェアエンジニア",
@@ -69,7 +73,15 @@
     ],
     "cta-work": "実績を見る",
     "cta-contact": "お問い合わせ",
-    "scroll-label": "「私について」へスクロール"
+    "scroll-label": "「私について」へスクロール",
+    "season": {
+      "spring": "東京は春",
+      "summer": "東京は夏",
+      "autumn": "東京は秋",
+      "winter": "東京は冬"
+    },
+    "season-pause": "季節のアニメーションを一時停止",
+    "season-play": "季節のアニメーションを再生"
   },
   "about-heading": "私について",
   "about-text-top": "こんにちは、ナオキです。シニアソフトウェアエンジニアとして、スケーラブルなAIシステム、マイクロサービス、クラウドネイティブアプリケーションを8年以上にわたり構築してきました。LLMを活用したソリューション、データパイプライン、エンタープライズ級のアーキテクチャを専門とし、マルチエージェントLLM基盤から高スループットなバックエンドサービスまで、フルスタックで開発しています。",
@@ -131,7 +143,9 @@
         "label": "クライアント評価"
       }
     ],
-    "core-tech-title": "主要技術"
+    "core-tech-title": "主要技術",
+    "meishi-hint": "名刺を見る（カードを裏返す）",
+    "meishi-label-rest": "を見る（カードを裏返す）"
   },
   "technology-heading": "技術スタック",
   "skills": {
@@ -522,16 +536,24 @@
     "location": "所在地",
     "cta-title": "一緒にお仕事しませんか？",
     "cta-text": "AIプロダクトやデータ基盤、バックエンドシステムについて、いつでも気軽にご相談ください。新規開発のエンジニアをお探しの場合も、既存システムの拡張でお困りの場合も、ぜひお話ししましょう。",
-    "send-email": "メールを送る"
+    "send-email": "メールを送る",
+    "local-time": "現地時間",
+    "copy": "コピー",
+    "copy-email": "メールアドレスをコピー",
+    "copied": "コピーしました"
   },
   "footer-address": "東京都世田谷区駒沢2-15-8",
   "footer": {
     "name": "サトウ　ナオキ",
     "tagline": "シニアソフトウェアエンジニア · 東京",
-    "copyright": "© {{year}} サトウ　ナオキ. All rights reserved."
+    "copyright": "© {{year}} サトウ　ナオキ. All rights reserved.",
+    "nav-label": "フッター",
+    "seal-label": "印鑑（佐藤）"
   },
   "common": {
     "resume": "レジュメをダウンロード",
-    "tech-stack": "技術スタック"
+    "tech-stack": "技術スタック",
+    "skip-to-content": "本文へスキップ",
+    "back-to-top": "ページの先頭へ戻る"
   }
 }

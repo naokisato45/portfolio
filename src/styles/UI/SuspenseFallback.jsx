@@ -7,11 +7,11 @@ const spin = keyframes`
 `;
 
 const Spinner = styled.div`
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   margin: 0 auto 20px;
-  border: 4px solid rgba(99, 102, 241, 0.2);
-  border-top-color: #6366f1;
+  border: 2px solid rgba(194, 65, 12, 0.18);
+  border-top-color: #c2410c;
   border-radius: 50%;
   animation: ${spin} 0.8s linear infinite;
 `;

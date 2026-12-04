@@ -51,6 +51,7 @@ export const StyledPostBody = styled.div`
     margin: 1rem 0 0.75rem;
     font-size: 1.375rem;
     line-height: 1.3;
+    letter-spacing: -0.01em;
 
     a {
       color: var(--text);
@@ -80,8 +81,8 @@ export const StyledPostMeta = styled.div`
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 1rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
     background-color: var(--tag-bg);
     color: var(--text-secondary);
     font-size: 0.75rem;
@@ -89,8 +90,8 @@ export const StyledPostMeta = styled.div`
   }
 
   span:first-child {
-    background-color: var(--primary);
-    color: #ffffff;
+    background-color: var(--primary-soft);
+    color: var(--primary);
   }
 
   svg {

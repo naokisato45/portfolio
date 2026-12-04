@@ -5,28 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Naoki Sato • Portfolio</title>
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta
+      name="theme-color"
+      content="#faf9f6"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#111215"
+      media="(prefers-color-scheme: dark)"
+    />
     <!-- Page colour before React mounts, so dark-mode visitors see no white flash. -->
     <style>
       body {
         margin: 0;
-        background-color: #ffffff;
+        background-color: #faf9f6;
       }
       @media (prefers-color-scheme: dark) {
         body {
-          background-color: #0f172a;
+          background-color: #111215;
         }
       }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap"
       rel="stylesheet"
     />
     <meta
       name="description"
       content="Naoki Sato's portfolio. Naoki is a Senior Software Engineer based in Tokyo with 8+ years of experience building scalable AI systems, microservices, and cloud-native applications — from LLM-powered solutions and multi-agent architectures to data pipelines and enterprise-grade platforms that drive measurable business impact."
+    />
+    <!-- Link previews in Slack, LinkedIn, X and messaging apps. Add og:url and
+         og:image (absolute URLs) once the site has its final domain. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Naoki Sato" />
+    <meta property="og:title" content="Naoki Sato • Senior Software Engineer" />
+    <meta
+      property="og:description"
+      content="Senior Software Engineer in Tokyo building LLM-powered products, multi-agent systems, data pipelines, and cloud-native platforms."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Naoki Sato • Senior Software Engineer"
+    />
+    <meta
+      name="twitter:description"
+      content="Senior Software Engineer in Tokyo building LLM-powered products, multi-agent systems, data pipelines, and cloud-native platforms."
     />
   </head>
   <body>

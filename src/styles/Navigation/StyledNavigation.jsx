@@ -6,10 +6,11 @@ export const StyledNavbar = styled.header`
   left: 0;
   right: 0;
   z-index: 1000;
+  border-bottom: 1px solid var(--border);
   background-color: var(--nav-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 `;
 
 export const StyledNavInner = styled.nav`
@@ -19,37 +20,68 @@ export const StyledNavInner = styled.nav`
   max-width: 1200px;
   height: var(--nav-height);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
+
+  @media ${({ theme }) => theme.bp.tablet} {
+    padding: 0 1.5rem;
+  }
 
   @media ${({ theme }) => theme.bp.mobile} {
-    padding: 0 1rem;
+    gap: 1rem;
+    padding: 0 1.25rem;
   }
 `;
 
 export const StyledBrand = styled.a`
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.5rem;
+  gap: 0.65rem;
+  min-width: 0;
+  color: var(--text);
 
-  img {
-    width: 100%;
-    height: 100%;
-    transition: filter 0.2s ease;
+  svg {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    transition: transform 0.4s var(--ease);
   }
 
-  &:hover img {
-    filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.6));
+  /* The name gives way first if a narrow phone runs out of room. */
+  span {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &:hover svg {
+    transform: rotate(-20deg);
+  }
+
+  @media ${({ theme }) => theme.bp.mobile} {
+    span {
+      font-size: 1.0625rem;
+    }
+  }
+
+  @media (max-width: 22.4375em) {
+    span {
+      display: none;
+    }
   }
 `;
 
 export const StyledNavLinks = styled.ul`
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.6rem;
   margin-left: auto;
 
   @media ${({ theme }) => theme.bp.laptop} {
@@ -60,48 +92,64 @@ export const StyledNavLinks = styled.ul`
     height: calc(100vh - var(--nav-height));
     height: calc(100dvh - var(--nav-height));
     flex-direction: column;
+    align-items: stretch;
     justify-content: flex-start;
-    gap: 1.75rem;
-    padding: 2.5rem 1.5rem;
+    gap: 0;
+    padding: 1.5rem;
     overflow-y: auto;
     background-color: var(--bg);
-    box-shadow: var(--shadow);
     transform: translateX(${({ $open }) => ($open ? '0' : '-100%')});
     visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
+    transition: transform 0.3s var(--ease), visibility 0.3s;
   }
 `;
 
 export const StyledNavLink = styled.a`
   position: relative;
-  color: #ffffff;
-  font-size: 0.9375rem;
+  display: block;
+  color: ${({ $active }) =>
+    $active ? 'var(--text)' : 'var(--text-secondary)'};
+  font-size: 0.875rem;
   font-weight: 500;
+  line-height: 1.5rem;
   white-space: nowrap;
 
+  /* Accent bar over the navbar's bottom border, under the active link. */
   &::after {
     content: '';
     position: absolute;
     left: 0;
-    bottom: -0.5rem;
-    width: ${({ $active }) => ($active ? '100%' : '0')};
+    right: 0;
+    bottom: calc((var(--nav-height) - 1.5rem) / -2 - 1px);
     height: 2px;
     background-color: var(--primary);
-    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: scaleX(${({ $active }) => ($active ? 1 : 0)});
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
   }
 
   &:hover {
-    color: #e2e8f0;
+    color: var(--text);
   }
 
-  &:hover::after {
-    width: 100%;
-  }
-
-  /* The mobile menu panel uses the page background, so links follow the theme. */
+  /* In the mobile panel the links become full-width rows. */
   @media ${({ theme }) => theme.bp.laptop} {
-    color: ${({ $active }) => ($active ? 'var(--primary)' : 'var(--text)')};
-    font-size: 1.125rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+
+    &::after {
+      display: none;
+    }
+
+    ${({ $active }) =>
+      $active &&
+      css`
+        color: var(--primary);
+      `}
 
     &:hover {
       color: var(--primary);
@@ -114,9 +162,17 @@ export const StyledNavControls = styled.div`
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border);
 
   @media ${({ theme }) => theme.bp.laptop} {
     margin-left: auto;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  @media ${({ theme }) => theme.bp.mobile} {
+    gap: 0.375rem;
   }
 `;
 
@@ -127,22 +183,24 @@ export const StyledControlButton = styled.button`
   gap: 0.4rem;
   height: 2.25rem;
   padding: 0 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 0.5rem;
-  background-color: rgba(255, 255, 255, 0.04);
-  color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text-secondary);
   font-size: 0.8125rem;
   font-weight: 500;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
 
   svg {
-    width: 0.95rem;
-    height: 0.95rem;
+    width: 0.875rem;
+    height: 0.875rem;
   }
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.3);
+    border-color: var(--border-strong);
+    background-color: var(--surface-muted);
+    color: var(--text);
   }
 
   ${({ $square }) =>
@@ -151,6 +209,13 @@ export const StyledControlButton = styled.button`
       width: 2.25rem;
       padding: 0;
     `}
+
+  /* On phones the language button shows just its label. */
+  @media ${({ theme }) => theme.bp.mobile} {
+    svg:not(:only-child) {
+      display: none;
+    }
+  }
 `;
 
 export const StyledMenuToggle = styled.button`
@@ -158,17 +223,18 @@ export const StyledMenuToggle = styled.button`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 4px;
-  width: 2.5rem;
+  gap: 5px;
+  width: 2.25rem;
   height: 2.25rem;
-  margin-left: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
 
   span {
     display: block;
-    width: 25px;
-    height: 3px;
-    border-radius: 2px;
-    background-color: #ffffff;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 1px;
+    background-color: var(--text);
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
 
@@ -176,17 +242,31 @@ export const StyledMenuToggle = styled.button`
     $open &&
     css`
       span:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
+        transform: translateY(6.5px) rotate(45deg);
       }
       span:nth-child(2) {
         opacity: 0;
       }
       span:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
+        transform: translateY(-6.5px) rotate(-45deg);
       }
     `}
 
   @media ${({ theme }) => theme.bp.laptop} {
     display: flex;
   }
+`;
+
+// Reading progress: a hairline over the navbar's bottom border that grows from
+// the left as the page scrolls (scaleX is set by useScrollProgress).
+export const StyledProgress = styled.span`
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
 `;

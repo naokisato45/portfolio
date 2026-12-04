@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FaGlobe, FaMoon, FaSun } from 'react-icons/fa6';
 import { useGlobalContext } from '../../Context/Context';
 import { useActiveSection } from '../../hooks/useActiveSection';
+import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { CONSTANTS } from '../../constants';
+import Logo from '../UI/Logo';
 import {
   StyledNavbar,
   StyledNavInner,
@@ -13,6 +16,7 @@ import {
   StyledNavControls,
   StyledControlButton,
   StyledMenuToggle,
+  StyledProgress,
 } from '../../styles/Navigation/StyledNavigation';
 
 // Matches theme.bp.laptop: wider than this, the links sit in the bar itself.
@@ -21,6 +25,7 @@ const DESKTOP_QUERY = '(min-width: 64.0625em)';
 const Navigation = ({ onArticle }) => {
   const { t, i18n } = useTranslation();
   const { theme, toggleTheme } = useGlobalContext();
+  const shouldReduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const lang = i18n.resolvedLanguage;
 
@@ -30,6 +35,7 @@ const Navigation = ({ onArticle }) => {
   );
   const sectionIds = navLinks.map(link => link.href.replace('#', ''));
   const activeId = useActiveSection(sectionIds, !onArticle);
+  const progressRef = useScrollProgress();
 
   // While the mobile menu is open: Escape closes it and the page behind it
   // stops scrolling.
@@ -66,7 +72,8 @@ const Navigation = ({ onArticle }) => {
           aria-label={t('nav.home-label')}
           onClick={closeMenu}
         >
-          <img src='/logo.svg' alt='' width='40' height='40' />
+          <Logo animated={!shouldReduceMotion} />
+          <span aria-hidden='true'>{t('footer.name')}</span>
         </StyledBrand>
         <StyledNavLinks id='primary-navigation' $open={isOpen}>
           {navLinks.map(link => {
@@ -127,6 +134,7 @@ const Navigation = ({ onArticle }) => {
           </StyledMenuToggle>
         </StyledNavControls>
       </StyledNavInner>
+      <StyledProgress ref={progressRef} aria-hidden='true' />
     </StyledNavbar>
   );
 };

@@ -44,7 +44,11 @@
     "menu-label": "Menu"
   },
   "hero": {
-    "greeting": "Hi, I'm",
+    "greetings": {
+      "morning": "Good morning, I'm",
+      "afternoon": "Good afternoon, I'm",
+      "evening": "Good evening, I'm"
+    },
     "name": "Naoki Sato",
     "roles": [
       "Senior Software Engineer",
@@ -69,7 +73,15 @@
     ],
     "cta-work": "View My Work",
     "cta-contact": "Get In Touch",
-    "scroll-label": "Scroll to About"
+    "scroll-label": "Scroll to About",
+    "season": {
+      "spring": "Spring in Tokyo",
+      "summer": "Summer in Tokyo",
+      "autumn": "Autumn in Tokyo",
+      "winter": "Winter in Tokyo"
+    },
+    "season-pause": "Pause the seasonal animation",
+    "season-play": "Play the seasonal animation"
   },
   "about-heading": "About Me",
   "about-text-top": "Hi! I'm Naoki, a Senior Software Engineer with over eight years of experience building scalable AI systems, microservices, and cloud-native applications. I specialize in LLM-powered solutions, data pipelines, and enterprise-grade architectures, and I've worked across the stack — from multi-agent LLM platforms to high-throughput backend services.",
@@ -131,7 +143,9 @@
         "label": "Client Rating"
       }
     ],
-    "core-tech-title": "Core Technologies"
+    "core-tech-title": "Core Technologies",
+    "meishi-hint": "Turn over to my Japanese business card",
+    "meishi-label-rest": " — turn over to my Japanese business card"
   },
   "technology-heading": "Technical Expertise",
   "skills": {
@@ -522,16 +536,24 @@
     "location": "Location",
     "cta-title": "Interested in working together?",
     "cta-text": "I'm always happy to talk about AI products, data platforms, and backend systems. Whether you need an engineer for a new build or help scaling an existing system, let's talk.",
-    "send-email": "Send Email"
+    "send-email": "Send Email",
+    "local-time": "Local time",
+    "copy": "Copy",
+    "copy-email": "Copy email address",
+    "copied": "Copied"
   },
   "footer-address": "2-15-8 Komazawa, Setagaya-ku, Tokyo, Japan",
   "footer": {
     "name": "Naoki Sato",
     "tagline": "Senior Software Engineer · Tokyo",
-    "copyright": "© {{year}} Naoki Sato. All rights reserved."
+    "copyright": "© {{year}} Naoki Sato. All rights reserved.",
+    "nav-label": "Footer",
+    "seal-label": "Hanko, my personal seal: 佐藤 (Sato)"
   },
   "common": {
     "resume": "Download Resume",
-    "tech-stack": "Tech stack"
+    "tech-stack": "Tech stack",
+    "skip-to-content": "Skip to content",
+    "back-to-top": "Back to top"
   }
 }

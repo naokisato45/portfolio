@@ -1,12 +1,11 @@
 import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import SectionHeader from '../UI/SectionHeader';
-import { Container, Section } from '../../styles/UI/StyledUI';
+import { Container, IconBox, Section } from '../../styles/UI/StyledUI';
 import {
   StyledSkillGroup,
   StyledSkillGrid,
   StyledSkillCard,
-  StyledSkillEmoji,
 } from '../../styles/Skills/StyledSkills';
 import { skillGroups } from '../../data/skillData';
 import { fadeUp, revealProps, staggerChildren } from '../../utils/animations';
@@ -30,13 +29,13 @@ const Skills = () => {
               {...revealProps(shouldReduceMotion, 0.1)}
               variants={staggerChildren()}
             >
-              {group.items.map(item => (
-                <StyledSkillCard key={item.id} variants={fadeUp}>
-                  <StyledSkillEmoji aria-hidden='true'>
-                    {item.emoji}
-                  </StyledSkillEmoji>
-                  <h4>{t(`skills.groups.${group.id}.items.${item.id}`)}</h4>
-                  <p>{item.tools.join(', ')}</p>
+              {group.items.map(({ id, Icon, tools }) => (
+                <StyledSkillCard key={id} variants={fadeUp}>
+                  <IconBox>
+                    <Icon aria-hidden='true' />
+                  </IconBox>
+                  <h4>{t(`skills.groups.${group.id}.items.${id}`)}</h4>
+                  <p>{tools.join(', ')}</p>
                 </StyledSkillCard>
               ))}
             </StyledSkillGrid>

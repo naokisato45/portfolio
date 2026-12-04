@@ -108,18 +108,20 @@ export const StyledArticleList = styled.ul`
   }
 
   li::before {
-    content: '▸';
+    content: '';
     position: absolute;
     left: 0;
-    color: var(--primary);
-    font-weight: 700;
+    top: calc(0.85em - 1px);
+    width: 0.625rem;
+    height: 2px;
+    background-color: var(--primary);
   }
 `;
 
 export const StyledArticleDialogue = styled.p`
   && {
     padding: 0.5rem 0 0.5rem 1.25rem;
-    border-left: 3px solid var(--primary);
+    border-left: 2px solid var(--primary);
     color: var(--text);
     font-style: ${({ lang }) => (lang === 'ja' ? 'normal' : 'italic')};
   }
@@ -135,13 +137,10 @@ export const StyledArticleAside = styled.p`
   && {
     margin-top: 2rem;
     margin-bottom: 0.75rem;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    font-size: 1.5rem;
-    font-weight: 700;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 600;
     line-height: 1.4;
     text-align: center;
   }

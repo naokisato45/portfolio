@@ -13,6 +13,8 @@ import PostArticle from './components/Posts/PostArticle';
 import Recommendations from './components/Recommendations/Recommendations';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
+import SkipLink from './components/UI/SkipLink';
+import BackToTop from './components/UI/BackToTop';
 import { useGlobalContext } from './Context/Context';
 import { useHashRoute, matchPostSlug } from './hooks/useHashRoute';
 import { postData } from './data/postData';
@@ -48,13 +50,14 @@ function App() {
   return (
     <ThemeProvider theme={currentTheme}>
       <GlobalStyles />
+      <SkipLink />
       <Navigation onArticle={isArticle} />
       {isArticle ? (
-        <main>
+        <main id='main' tabIndex={-1}>
           <PostArticle post={postData[articleIndex]} index={articleIndex} />
         </main>
       ) : (
-        <main>
+        <main id='main' tabIndex={-1}>
           <Hero />
           <About />
           <Skills />
@@ -66,6 +69,7 @@ function App() {
         </main>
       )}
       <Footer />
+      <BackToTop />
     </ThemeProvider>
   );
 }

@@ -33,7 +33,6 @@ const Projects = () => {
               key={project.id}
               project={project}
               description={t(`projects.${index}.description`)}
-              featured={index === 0}
             />
           ))}
         </StyledProjectGrid>

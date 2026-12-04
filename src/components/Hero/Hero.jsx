@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FaBrain, FaDatabase, FaRobot } from 'react-icons/fa6';
-import { SiPython } from 'react-icons/si';
+import { FaArrowRight, FaPause, FaPlay } from 'react-icons/fa6';
 import { Container, Button } from '../../styles/UI/StyledUI';
 import {
   StyledHero,
@@ -17,37 +16,27 @@ import {
   StyledStats,
   StyledActions,
   StyledHeroVisual,
-  StyledFloatingIcon,
+  StyledTategaki,
   StyledScrollIndicator,
+  StyledSeasonBar,
+  StyledSeasonNote,
 } from '../../styles/Hero/StyledHero';
 import CodeWindow from './CodeWindow';
+import SeasonalLayer from './SeasonalLayer';
 import { useTypingEffect } from '../../hooks/useTypingEffect';
+import { useNow } from '../../hooks/useNow';
+import { getGreetingPeriod, getSeason } from '../../utils/season';
 import { slideInLeft, slideInRight } from '../../utils/animations';
 
-// Icons drift around the edges of the code window rather than over the code.
-const FLOATING_ICONS = [
-  {
-    Icon: SiPython,
-    style: { top: '-1.75rem', left: '-1rem', animationDelay: '0s' },
-  },
-  {
-    Icon: FaRobot,
-    style: { top: '18%', right: '-1.25rem', animationDelay: '1s' },
-  },
-  {
-    Icon: FaDatabase,
-    style: { bottom: '14%', left: '-1.5rem', animationDelay: '2s' },
-  },
-  {
-    Icon: FaBrain,
-    style: { bottom: '-1.75rem', right: '16%', animationDelay: '3s' },
-  },
-];
-
 const Hero = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const shouldReduceMotion = useReducedMotion();
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [season] = useState(getSeason);
+  const [seasonPaused, setSeasonPaused] = useState(false);
+  // おはようございます / こんにちは / こんばんは by the visitor's own clock.
+  const now = useNow();
+  const greeting = t(`hero.greetings.${getGreetingPeriod(now)}`);
 
   const roles = t('hero.roles', { returnObjects: true });
   const roleList = Array.isArray(roles) ? roles : [];
@@ -62,7 +51,11 @@ const Hero = () => {
   }, []);
 
   return (
-    <StyledHero id='home' aria-labelledby='hero-title'>
+    <StyledHero id='home' aria-labelledby='hero-title' $season={season}>
+      <SeasonalLayer
+        season={season}
+        paused={seasonPaused || shouldReduceMotion}
+      />
       <Container>
         <StyledHeroGrid>
           <StyledHeroText
@@ -71,7 +64,7 @@ const Hero = () => {
             variants={slideInLeft}
           >
             <StyledHeroTitle id='hero-title'>
-              <StyledGreeting>{t('hero.greeting')}</StyledGreeting>
+              <StyledGreeting>{greeting}</StyledGreeting>
               <StyledName>{t('hero.name')}</StyledName>
               <span className='sr-only'>{roleList.join(', ')}</span>
               <StyledRole aria-hidden='true'>
@@ -95,6 +88,7 @@ const Hero = () => {
             <StyledActions>
               <Button href='#projects' $variant='primary'>
                 {t('hero.cta-work')}
+                <FaArrowRight aria-hidden='true' />
               </Button>
               <Button href='#contact' $variant='secondary'>
                 {t('hero.cta-contact')}
@@ -106,16 +100,12 @@ const Hero = () => {
             animate='visible'
             variants={slideInRight}
           >
+            {i18n.resolvedLanguage === 'ja' && (
+              <StyledTategaki aria-hidden='true'>
+                {t('hero.name')}
+              </StyledTategaki>
+            )}
             <CodeWindow />
-            {FLOATING_ICONS.map(({ Icon, style }) => (
-              <StyledFloatingIcon
-                key={style.animationDelay}
-                style={style}
-                aria-hidden='true'
-              >
-                <Icon />
-              </StyledFloatingIcon>
-            ))}
           </StyledHeroVisual>
         </StyledHeroGrid>
       </Container>
@@ -127,6 +117,31 @@ const Hero = () => {
       >
         <span />
       </StyledScrollIndicator>
+      <StyledSeasonBar>
+        <Container>
+          <StyledSeasonNote>
+            {t(`hero.season.${season}`)}
+            {!shouldReduceMotion && (
+              <button
+                type='button'
+                onClick={() => setSeasonPaused(paused => !paused)}
+                aria-label={t(
+                  seasonPaused ? 'hero.season-play' : 'hero.season-pause'
+                )}
+                title={t(
+                  seasonPaused ? 'hero.season-play' : 'hero.season-pause'
+                )}
+              >
+                {seasonPaused ? (
+                  <FaPlay aria-hidden='true' />
+                ) : (
+                  <FaPause aria-hidden='true' />
+                )}
+              </button>
+            )}
+          </StyledSeasonNote>
+        </Container>
+      </StyledSeasonBar>
     </StyledHero>
   );
 };
