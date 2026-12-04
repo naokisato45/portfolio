@@ -101,7 +101,7 @@ const About = () => {
             >
               <StyledAvatar>
                 <img
-                  src='/rasters/hiroshi-kaji-avatar.webp'
+                  src='/rasters/naoki-sato-avatar.webp'
                   alt={t('about.photo-alt')}
                   width='480'
                   height='480'

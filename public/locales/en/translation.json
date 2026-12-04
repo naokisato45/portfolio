@@ -1,5 +1,5 @@
 {
-  "app-title": "Home | Hiroshi Kaji • Portfolio",
+  "app-title": "Home | Naoki Sato • Portfolio",
   "loading": "Loading...",
   "navigation": [
     {
@@ -37,7 +37,7 @@
   ],
   "nav": {
     "label": "Main",
-    "home-label": "Hiroshi Kaji, back to top",
+    "home-label": "Naoki Sato, back to top",
     "language-label": "Switch language to Japanese",
     "theme-to-dark": "Switch to dark theme",
     "theme-to-light": "Switch to light theme",
@@ -45,7 +45,7 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "name": "Hiroshi Kaji",
+    "name": "Naoki Sato",
     "roles": [
       "Senior Software Engineer",
       "AI Engineer",
@@ -72,7 +72,7 @@
     "scroll-label": "Scroll to About"
   },
   "about-heading": "About Me",
-  "about-text-top": "Hi! I'm Hiroshi, a Senior Software Engineer with over eight years of experience building scalable AI systems, microservices, and cloud-native applications. I specialize in LLM-powered solutions, data pipelines, and enterprise-grade architectures, and I've worked across the stack — from multi-agent LLM platforms to high-throughput backend services.",
+  "about-text-top": "Hi! I'm Naoki, a Senior Software Engineer with over eight years of experience building scalable AI systems, microservices, and cloud-native applications. I specialize in LLM-powered solutions, data pipelines, and enterprise-grade architectures, and I've worked across the stack — from multi-agent LLM platforms to high-throughput backend services.",
   "about-text-bottom": "I've delivered production-grade systems that optimize workflows and create measurable business value, with deep expertise in Python, Go, and Node.js alongside modern cloud platforms like Azure and Google Cloud. I'm driven by turning complex requirements into elegant, dependable systems that teams can rely on.",
   "about": {
     "subtitle": "Turning complex requirements into dependable systems",
@@ -98,28 +98,28 @@
     "journey-title": "Professional Journey",
     "journey": [
       {
-        "period": "2025 – Present",
+        "period": "2024 – Present",
         "title": "Senior Software Engineer",
-        "detail": "Apton Systems, Inc. — multi-agent LLM assistants and business intelligence"
+        "detail": "Veritas Digital — multi-agent LLM assistants and business intelligence"
       },
       {
-        "period": "2022 – 2025",
+        "period": "2020 – 2024",
         "title": "Senior Software Engineer",
-        "detail": "RegSoft Inc. — multilingual document AI and regulatory data pipelines"
+        "detail": "InfoBridge Solutions — multilingual document AI and regulatory data pipelines"
       },
       {
-        "period": "2016 – 2021",
+        "period": "2016 – 2020",
         "title": "Software Developer II",
-        "detail": "PayNex Pte. Ltd. — Go and Node.js microservices for transaction processing"
+        "detail": "NexCode Japan — Go and Node.js microservices for transaction processing"
       },
       {
         "period": "2012 – 2016",
         "title": "Bachelor of Computer Science",
-        "detail": "National University of Singapore"
+        "detail": "The University of Tokyo"
       }
     ],
-    "photo-alt": "Portrait of Hiroshi Kaji",
-    "profile-name": "Hiroshi Kaji",
+    "photo-alt": "Portrait of Naoki Sato",
+    "profile-name": "Naoki Sato",
     "profile-role": "Senior Software Engineer · Tokyo",
     "profile-stats": [
       {
@@ -259,10 +259,10 @@
         "Sentiment model accuracy"
       ],
       "highlights": [
-        "Designed a modular, multi-agent Project Management Assistant with GPT-4o, Azure AI Search, LangGraph, and RAG.",
-        "Built custom Model Context Protocol (MCP) servers that standardize how agents share information across workflows.",
-        "Automated meeting summaries, task extraction, and Jira/Slack updates, cutting manual coordination by 40%.",
-        "Shipped a fine-tuned BERT business-intelligence engine with Airflow retraining and a Redis cache, contributing to a 15% increase in client retention."
+        "Architected a multi-agent LLM-powered knowledge management platform with GPT-4o, Azure AI Search, LangGraph, and RAG.",
+        "Built custom Model Context Protocol (MCP) servers enabling seamless agent orchestration across distributed workflows.",
+        "Automated meeting transcription, action item extraction, and Jira/Slack notifications, cutting manual project tracking effort by 35%.",
+        "Shipped a fine-tuned BERT feedback analytics engine processing 40K+ records daily, contributing to a 12% improvement in customer engagement and renewal rates."
       ]
     },
     {
@@ -275,10 +275,10 @@
         "SDS languages supported"
       ],
       "highlights": [
-        "Added Japanese, English, and Chinese Safety Data Sheet support with Document AI and Claude, GPT-4, and Gemini, with fallback between models.",
-        "Architected parallel crawlers that integrate regulatory databases (NITE CHRIP, TSCA) into a BigQuery ETL pipeline.",
-        "Set up the initial dbt project with dbt_expectations data-quality checks for the SDS data migration.",
-        "Automated CI/CD with GitHub Actions, deploying crawlers as scheduled Cloud Run jobs."
+        "Added Japanese, English, and Chinese compliance document support with Document AI and Claude, GPT-4, and Gemini, with automatic LLM failover.",
+        "Architected parallel crawlers that aggregate regulatory databases (NITE CHRIP, TSCA) into a BigQuery cloud-native ETL pipeline.",
+        "Created an intelligent document classification engine detecting language, format, and document category with 93% accuracy.",
+        "Automated CI/CD with GitHub Actions, deploying data collection services as scheduled Cloud Run jobs with zero manual intervention."
       ]
     },
     {
@@ -287,10 +287,10 @@
       "summary": "Built Go and Node.js microservices for transaction processing and healthcare applications.",
       "metrics": [],
       "highlights": [
-        "Developed RESTful APIs and microservices with Node.js, Express, MongoDB, and PostgreSQL.",
-        "Created Go services for authentication, validation, and risk assessment, communicating over REST and Kafka.",
-        "Migrated REST APIs to GraphQL on a Go backend and tuned gRPC load balancing in Kubernetes.",
-        "Fixed memory leaks and added context-based timeouts across five Go microservices, improving response times and resilience."
+        "Built RESTful APIs and microservices with Node.js, Express, MongoDB, and PostgreSQL, containerized with Docker on Kubernetes.",
+        "Developed Go services for authentication, payment validation, and fraud detection, communicating over REST and Kafka.",
+        "Migrated REST APIs to GraphQL on a Go backend, reducing over-fetching by 30%, and tuned gRPC load balancing in Kubernetes.",
+        "Resolved memory leaks and added context-based timeouts across five Go microservices, cutting P99 API latency by 25%."
       ]
     }
   ],
@@ -524,11 +524,11 @@
     "cta-text": "I'm always happy to talk about AI products, data platforms, and backend systems. Whether you need an engineer for a new build or help scaling an existing system, let's talk.",
     "send-email": "Send Email"
   },
-  "footer-address": "4-18-7 Chuo, Edogawa-ku, Tokyo, Japan",
+  "footer-address": "2-15-8 Komazawa, Setagaya-ku, Tokyo, Japan",
   "footer": {
-    "name": "Hiroshi Kaji",
+    "name": "Naoki Sato",
     "tagline": "Senior Software Engineer · Tokyo",
-    "copyright": "© {{year}} Hiroshi Kaji. All rights reserved."
+    "copyright": "© {{year}} Naoki Sato. All rights reserved."
   },
   "common": {
     "resume": "Download Resume",

@@ -4,12 +4,12 @@
 // figures; their labels are translated at the same position.
 export const experienceData = [
   {
-    id: 'apton',
-    company: 'Apton Systems, Inc.',
-    start: '2025-02',
+    id: 'veritas',
+    company: 'Veritas Digital',
+    start: '2024-03',
     end: null,
     badge: 'current',
-    metrics: ['40%', '50K+', '92%'],
+    metrics: ['35%', '40K+', '90%'],
     technologies: [
       'GPT-4o',
       'Azure OpenAI',
@@ -22,12 +22,12 @@ export const experienceData = [
     ],
   },
   {
-    id: 'regsoft',
-    company: 'RegSoft Inc.',
-    start: '2022-01',
-    end: '2025-01',
+    id: 'infobridge',
+    company: 'InfoBridge Solutions',
+    start: '2020-05',
+    end: '2024-02',
     badge: 'data',
-    metrics: ['95%', '99.9%', '3'],
+    metrics: ['93%', '99.9%', '3'],
     technologies: [
       'Google Cloud',
       'Document AI',
@@ -40,10 +40,10 @@ export const experienceData = [
     ],
   },
   {
-    id: 'paynex',
-    company: 'PayNex Pte. Ltd.',
-    start: '2016-08',
-    end: '2021-12',
+    id: 'nexcode',
+    company: 'NexCode Japan',
+    start: '2016-07',
+    end: '2020-04',
     badge: 'backend',
     metrics: [],
     technologies: [

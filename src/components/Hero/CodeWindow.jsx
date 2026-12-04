@@ -27,7 +27,7 @@ const CodeWindow = () => {
           <span className='self'>self</span>):{'\n'}
           {'        '}
           <span className='self'>self</span>.name ={' '}
-          <span className='str'>&quot;Hiroshi Kaji&quot;</span>
+          <span className='str'>&quot;Naoki Sato&quot;</span>
           {'\n'}
           {'        '}
           <span className='self'>self</span>.based_in ={' '}
