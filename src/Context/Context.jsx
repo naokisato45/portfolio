@@ -6,6 +6,7 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useReturningVisitor } from '../hooks/useReturningVisitor';
 
 const AppContext = createContext();
 
@@ -27,6 +28,7 @@ const readSavedTheme = () => {
 
 export const AppProvider = ({ children }) => {
   const { t } = useTranslation();
+  const returning = useReturningVisitor();
   const [theme, setTheme] = useState(
     () => readSavedTheme() ?? (darkSchemeQuery()?.matches ? 'dark' : 'light')
   );
@@ -60,7 +62,7 @@ export const AppProvider = ({ children }) => {
   }, [t]);
 
   return (
-    <AppContext.Provider value={{ theme, toggleTheme }}>
+    <AppContext.Provider value={{ theme, toggleTheme, returning }}>
       {children}
     </AppContext.Provider>
   );

@@ -13,6 +13,7 @@ import PostArticle from './components/Posts/PostArticle';
 import Recommendations from './components/Recommendations/Recommendations';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
+import AccentWarmth from './components/UI/AccentWarmth';
 import SkipLink from './components/UI/SkipLink';
 import BackToTop from './components/UI/BackToTop';
 import { useGlobalContext } from './Context/Context';
@@ -50,6 +51,7 @@ function App() {
   return (
     <ThemeProvider theme={currentTheme}>
       <GlobalStyles />
+      <AccentWarmth />
       <SkipLink />
       <Navigation onArticle={isArticle} />
       {isArticle ? (

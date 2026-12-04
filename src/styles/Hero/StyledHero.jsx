@@ -72,8 +72,27 @@ export const StyledHero = styled.section`
     );
   }
 
+  /* Ambient mode (the visitor is idle): the paper dims a little, under the
+     pattern and the seasonal canvas, so they come forward. Slow to dim, quick
+     to come back. On paper the dim stays slight enough to keep the accent
+     text above 4.5:1. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-color: ${({ theme }) =>
+      theme.name === 'dark' ? 'rgba(0, 0, 0, 0.3)' : 'rgba(40, 32, 20, 0.03)'};
+    opacity: ${({ $ambient }) => ($ambient ? 1 : 0)};
+    transition: opacity
+      ${({ $ambient }) => ($ambient ? '2.5s ease-in-out' : '0.45s ease-out')};
+    pointer-events: none;
+  }
+
+  /* The bottom padding leaves room for the season bar (StyledSeasonBar)
+     under the code window's offset frame. */
   @media ${({ theme }) => theme.bp.tablet} {
-    padding: calc(var(--nav-height) + 2.5rem) 0 4.5rem;
+    padding: calc(var(--nav-height) + 2.5rem) 0 6rem;
   }
 `;
 
@@ -295,6 +314,18 @@ export const StyledTategaki = styled.span`
   /* One column on smaller screens leaves no gutter for it. */
   @media ${({ theme }) => theme.bp.laptop} {
     display: none;
+  }
+`;
+
+// Holds the code window as it turns towards the cursor (useTilt sets
+// data-tilt and the angles). It sits inside StyledHeroVisual, so the tilt and
+// the slide-in never share a transform, and the offset frame stays flat.
+export const StyledTilt = styled.div`
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &[data-tilt] {
+    transform: perspective(70rem) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
   }
 `;
 

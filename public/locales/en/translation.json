@@ -47,7 +47,8 @@
     "greetings": {
       "morning": "Good morning, I'm",
       "afternoon": "Good afternoon, I'm",
-      "evening": "Good evening, I'm"
+      "evening": "Good evening, I'm",
+      "returning": "Welcome back, I'm"
     },
     "name": "Naoki Sato",
     "roles": [

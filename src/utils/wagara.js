@@ -3,7 +3,14 @@
 const round = value => Math.round(value * 100) / 100;
 const point = ([x, y]) => `${round(x)} ${round(y)}`;
 
-const toDataUri = svg => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+// Parentheses are escaped too (encodeURIComponent leaves them): the CSS
+// parser in styled-components ends a url( at the first ")", even inside the
+// quotes, and drops or misplaces every rule after it. The tile's rgba()
+// stroke colour would otherwise break the hero's styles.
+const toDataUri = svg =>
+  `url("data:image/svg+xml,${encodeURIComponent(svg)
+    .replace(/\(/g, '%28')
+    .replace(/\)/g, '%29')}")`;
 
 // Asanoha (麻の葉, hemp leaf): a lattice of equilateral triangles in which
 // every triangle is also joined from its three corners to its centre.

@@ -64,7 +64,23 @@ const PARTICLES = {
   },
 };
 
+// Ambient mode, while the visitor is idle: up to 70% more particles, 30%
+// larger and 45% slower; the water lines swell, slow and gain two more.
+// Eases in over a few seconds and back out within half a second of any input.
+const AMBIENT = {
+  count: 0.7,
+  size: 0.3,
+  slow: 0.45,
+  easeIn: 2.5,
+  easeOut: 0.45,
+};
+// Seconds for a particle added in ambient mode to fade in, and for one that
+// is no longer needed to fade out.
+const FADE_IN = 1.2;
+const FADE_OUT = 0.45;
+
 const between = ([min, max]) => min + Math.random() * (max - min);
+const smooth = t => t * t * (3 - 2 * t);
 
 // Unit-sized shapes, scaled per particle when drawn.
 const petalShape = () => {
@@ -115,9 +131,11 @@ const leafShape = () => {
   return { path, stem };
 };
 
-const createParticle = (config, width, height, anywhere) => {
+const createParticle = (config, width, height, anywhere, fade = 1) => {
   const size = between(config.size);
   return {
+    fade,
+    leaving: false,
     x: Math.random() * width,
     y: anywhere ? Math.random() * height : -size * 3 - Math.random() * 40,
     size,
@@ -138,13 +156,20 @@ const createParticle = (config, width, height, anywhere) => {
 // Seasonal layer behind the hero: cherry petals in spring, flowing water
 // lines (流水) in summer, maple leaves in autumn and snow in winter. It pauses
 // whenever the hero is off screen, and draws a single still frame when
-// `paused` (the pause button, or prefers-reduced-motion).
-const SeasonalLayer = ({ season, paused }) => {
+// `paused` (the pause button, or prefers-reduced-motion). `ambient` deepens
+// the scene while the visitor is idle (see AMBIENT).
+const SeasonalLayer = ({ season, paused, ambient = false }) => {
   const theme = useTheme();
   const canvasRef = useRef(null);
   // Kept across re-renders, so a theme switch or pause keeps every petal
-  // where it was.
-  const stateRef = useRef({ season: null, particles: [], time: 0 });
+  // where it was. `ambient` runs from 0 to 1 as the scene eases in.
+  const stateRef = useRef({ season: null, particles: [], time: 0, ambient: 0 });
+  // Read by the animation loop, so going idle does not restart it.
+  const ambientRef = useRef(ambient);
+
+  useEffect(() => {
+    ambientRef.current = ambient;
+  }, [ambient]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -159,6 +184,8 @@ const SeasonalLayer = ({ season, paused }) => {
       state.season = season;
       state.particles = [];
     }
+    // A still frame always shows the ordinary scene.
+    if (paused) state.ambient = 0;
 
     let width = 0;
     let height = 0;
@@ -166,46 +193,90 @@ const SeasonalLayer = ({ season, paused }) => {
     let last = 0;
     let onScreen = true;
 
+    const particleTarget = () =>
+      Math.round(
+        Math.min(config.max, width * height * config.density) *
+          (1 + AMBIENT.count * smooth(state.ambient))
+      );
+
+    // Fills the scene at once, on first draw and resize.
     const fillParticles = () => {
       if (!config) return;
-      const target = Math.min(
-        config.max,
-        Math.round(width * height * config.density)
-      );
+      state.particles = state.particles.filter(particle => !particle.leaving);
+      const target = particleTarget();
       while (state.particles.length < target) {
         state.particles.push(createParticle(config, width, height, true));
       }
       state.particles.length = target;
     };
 
+    // Adds or retires particles as ambient mode comes and goes. Both fade, so
+    // nothing pops in or out.
+    const balanceParticles = () => {
+      const target = particleTarget();
+      let active = state.particles.filter(particle => !particle.leaving).length;
+      for (; active < target; active += 1) {
+        state.particles.push(createParticle(config, width, height, true, 0));
+      }
+      for (
+        let index = state.particles.length - 1;
+        index >= 0 && active > target;
+        index -= 1
+      ) {
+        if (!state.particles[index].leaving) {
+          state.particles[index].leaving = true;
+          active -= 1;
+        }
+      }
+    };
+
     const update = seconds => {
-      state.time += seconds;
+      const goal = ambientRef.current ? 1 : 0;
+      state.ambient =
+        goal > state.ambient
+          ? Math.min(goal, state.ambient + seconds / AMBIENT.easeIn)
+          : Math.max(goal, state.ambient - seconds / AMBIENT.easeOut);
+      // Scene time runs slower in ambient mode.
+      const advance = seconds * (1 - AMBIENT.slow * smooth(state.ambient));
+      state.time += advance;
       if (!config) return;
-      state.particles.forEach((particle, index) => {
-        particle.y += particle.fall * seconds;
-        particle.x += particle.drift * seconds;
-        particle.phase += particle.swaySpeed * seconds;
-        particle.rotation += particle.spin * seconds;
-        particle.flip += particle.flipSpeed * seconds;
-        if (particle.y - particle.size * 2 > height) {
+      balanceParticles();
+      for (let index = state.particles.length - 1; index >= 0; index -= 1) {
+        const particle = state.particles[index];
+        particle.fade = particle.leaving
+          ? particle.fade - seconds / FADE_OUT
+          : Math.min(1, particle.fade + seconds / FADE_IN);
+        particle.y += particle.fall * advance;
+        particle.x += particle.drift * advance;
+        particle.phase += particle.swaySpeed * advance;
+        particle.rotation += particle.spin * advance;
+        particle.flip += particle.flipSpeed * advance;
+        const fallenOut = particle.y - particle.size * 3 > height;
+        if (particle.leaving && (particle.fade <= 0 || fallenOut)) {
+          state.particles.splice(index, 1);
+        } else if (fallenOut) {
           state.particles[index] = createParticle(config, width, height, false);
         } else if (particle.x < -40) {
           particle.x += width + 80;
         } else if (particle.x > width + 40) {
           particle.x -= width + 80;
         }
-      });
+      }
     };
 
-    const drawWaves = () => {
-      // Five thin lines flowing gently across the bottom of the hero.
+    const drawWaves = mix => {
+      // Five thin lines flowing gently across the bottom of the hero, and
+      // two more, fainter, in ambient mode.
       context.lineWidth = 1.25;
-      for (let line = 0; line < 5; line += 1) {
+      for (let line = 0; line < 7; line += 1) {
+        const extra = line >= 5;
+        if (extra && mix === 0) break;
         const baseline = height - 30 - line * 15;
-        const amplitude = 4 + line * 1.6;
+        const amplitude = (4 + line * 1.6) * (1 + 0.4 * mix);
         const wavelength = 200 + line * 60;
         const offset = state.time * (0.3 + line * 0.08) + line * 1.7;
-        context.globalAlpha = 0.32 - line * 0.05;
+        context.globalAlpha =
+          (extra ? 0.09 * mix : 0.32 - line * 0.05) * (1 + 0.3 * mix);
         context.strokeStyle = colours[line % colours.length];
         context.beginPath();
         for (let x = 0; x <= width + 8; x += 8) {
@@ -218,19 +289,21 @@ const SeasonalLayer = ({ season, paused }) => {
       }
     };
 
-    const drawParticle = particle => {
+    const drawParticle = (particle, grow) => {
       const x = particle.x + Math.sin(particle.phase) * particle.sway;
-      context.globalAlpha = particle.alpha;
+      const size = particle.size * grow;
+      const alpha = particle.alpha * Math.max(particle.fade, 0);
+      context.globalAlpha = alpha;
       context.fillStyle = colours[particle.tone % colours.length];
       if (config.shape === 'snow') {
         // A faint halo round each flake softens it into snow, not dust.
         context.beginPath();
-        context.arc(x, particle.y, particle.size * 2.2, 0, TAU);
-        context.globalAlpha = particle.alpha * 0.18;
+        context.arc(x, particle.y, size * 2.2, 0, TAU);
+        context.globalAlpha = alpha * 0.18;
         context.fill();
         context.beginPath();
-        context.arc(x, particle.y, particle.size, 0, TAU);
-        context.globalAlpha = particle.alpha;
+        context.arc(x, particle.y, size, 0, TAU);
+        context.globalAlpha = alpha;
         context.fill();
         return;
       }
@@ -238,7 +311,7 @@ const SeasonalLayer = ({ season, paused }) => {
       context.save();
       context.translate(x, particle.y);
       context.rotate(particle.rotation);
-      context.scale(particle.size * Math.cos(particle.flip), particle.size);
+      context.scale(size * Math.cos(particle.flip), size);
       if (config.shape === 'petal') {
         context.fill(shapes.petal);
       } else {
@@ -249,9 +322,13 @@ const SeasonalLayer = ({ season, paused }) => {
     };
 
     const draw = () => {
+      const mix = smooth(state.ambient);
       context.clearRect(0, 0, width, height);
-      if (season === 'summer') drawWaves();
-      else state.particles.forEach(drawParticle);
+      if (season === 'summer') drawWaves(mix);
+      else {
+        const grow = 1 + AMBIENT.size * mix;
+        state.particles.forEach(particle => drawParticle(particle, grow));
+      }
       context.globalAlpha = 1;
     };
 

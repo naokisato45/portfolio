@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FaArrowRight, FaPause, FaPlay } from 'react-icons/fa6';
-import { Container, Button } from '../../styles/UI/StyledUI';
+import { Container } from '../../styles/UI/StyledUI';
 import {
   StyledHero,
   StyledHeroGrid,
@@ -17,16 +17,25 @@ import {
   StyledActions,
   StyledHeroVisual,
   StyledTategaki,
+  StyledTilt,
   StyledScrollIndicator,
   StyledSeasonBar,
   StyledSeasonNote,
 } from '../../styles/Hero/StyledHero';
 import CodeWindow from './CodeWindow';
 import SeasonalLayer from './SeasonalLayer';
+import MagneticButton from '../UI/MagneticButton';
+import { useGlobalContext } from '../../Context/Context';
 import { useTypingEffect } from '../../hooks/useTypingEffect';
 import { useNow } from '../../hooks/useNow';
+import { useFinePointer } from '../../hooks/useFinePointer';
+import { useTilt } from '../../hooks/useTilt';
+import { useIdle } from '../../hooks/useIdle';
 import { getGreetingPeriod, getSeason } from '../../utils/season';
 import { slideInLeft, slideInRight } from '../../utils/animations';
+
+// Ambient mode starts after this long without mouse, scroll or key input.
+const IDLE_AFTER = 40 * 1000;
 
 const Hero = () => {
   const { t, i18n } = useTranslation();
@@ -34,9 +43,22 @@ const Hero = () => {
   const [hasScrolled, setHasScrolled] = useState(false);
   const [season] = useState(getSeason);
   const [seasonPaused, setSeasonPaused] = useState(false);
-  // おはようございます / こんにちは / こんばんは by the visitor's own clock.
+  const heroRef = useRef(null);
+  const tiltRef = useRef(null);
+  const { returning } = useGlobalContext();
+  // おかえりなさい for returning visitors; otherwise おはようございます /
+  // こんにちは / こんばんは by the visitor's own clock.
   const now = useNow();
-  const greeting = t(`hero.greetings.${getGreetingPeriod(now)}`);
+  const greetingKey = returning ? 'returning' : getGreetingPeriod(now);
+  const greeting = t(`hero.greetings.${greetingKey}`);
+
+  // The code window turns towards the cursor (mouse and trackpad only).
+  const finePointer = useFinePointer();
+  useTilt(heroRef, tiltRef, { enabled: finePointer && !shouldReduceMotion });
+
+  // Idle for a while: the seasonal layer deepens and the paper dims, until
+  // the next input. Not while the animation is paused or reduced.
+  const ambient = useIdle(IDLE_AFTER, !shouldReduceMotion && !seasonPaused);
 
   const roles = t('hero.roles', { returnObjects: true });
   const roleList = Array.isArray(roles) ? roles : [];
@@ -51,10 +73,17 @@ const Hero = () => {
   }, []);
 
   return (
-    <StyledHero id='home' aria-labelledby='hero-title' $season={season}>
+    <StyledHero
+      ref={heroRef}
+      id='home'
+      aria-labelledby='hero-title'
+      $season={season}
+      $ambient={ambient}
+    >
       <SeasonalLayer
         season={season}
         paused={seasonPaused || shouldReduceMotion}
+        ambient={ambient}
       />
       <Container>
         <StyledHeroGrid>
@@ -86,13 +115,13 @@ const Hero = () => {
               </StyledStats>
             )}
             <StyledActions>
-              <Button href='#projects' $variant='primary'>
+              <MagneticButton href='#projects' $variant='primary'>
                 {t('hero.cta-work')}
                 <FaArrowRight aria-hidden='true' />
-              </Button>
-              <Button href='#contact' $variant='secondary'>
+              </MagneticButton>
+              <MagneticButton href='#contact' $variant='secondary'>
                 {t('hero.cta-contact')}
-              </Button>
+              </MagneticButton>
             </StyledActions>
           </StyledHeroText>
           <StyledHeroVisual
@@ -105,7 +134,9 @@ const Hero = () => {
                 {t('hero.name')}
               </StyledTategaki>
             )}
-            <CodeWindow />
+            <StyledTilt ref={tiltRef}>
+              <CodeWindow />
+            </StyledTilt>
           </StyledHeroVisual>
         </StyledHeroGrid>
       </Container>

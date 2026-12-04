@@ -109,6 +109,9 @@ export const hoverLift = (distance = '3px') => css`
   }
 `;
 
+const buttonTransition =
+  'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease';
+
 const buttonVariants = {
   // Solid ink: near-black on paper, paper-white on the dark theme.
   primary: css`
@@ -164,8 +167,7 @@ export const Button = styled.a`
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease,
-    border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: ${buttonTransition};
 
   svg {
     width: 0.9em;
@@ -174,6 +176,33 @@ export const Button = styled.a`
   }
 
   ${({ $variant = 'primary' }) => buttonVariants[$variant]}
+`;
+
+// Springs back past its resting place and settles, once released.
+const magnetRelease = '0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+const magnetFollow = '0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+
+// A Button that useMagnetic pulls towards the cursor, its label (the one
+// child span) a little further. See MagneticButton.
+export const StyledMagneticButton = styled(Button)`
+  translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
+  transition: translate ${magnetRelease}, ${buttonTransition};
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+    translate: var(--magnet-label-x, 0px) var(--magnet-label-y, 0px);
+    transition: translate ${magnetRelease};
+  }
+
+  &[data-magnet] {
+    transition: translate ${magnetFollow}, ${buttonTransition};
+  }
+
+  &[data-magnet] > span {
+    transition: translate ${magnetFollow};
+  }
 `;
 
 export const TagList = styled.ul`

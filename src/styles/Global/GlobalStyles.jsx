@@ -6,6 +6,7 @@ const GlobalStyles = createGlobalStyle`
     --primary-hover: ${({ theme }) => theme.primaryHover};
     --on-primary: ${({ theme }) => theme.onPrimary};
     --primary-soft: ${({ theme }) => theme.primarySoft};
+    --selection: ${({ theme }) => theme.selection};
     --ink: ${({ theme }) => theme.ink};
     --ink-hover: ${({ theme }) => theme.inkHover};
     --on-ink: ${({ theme }) => theme.onInk};
@@ -125,7 +126,7 @@ const GlobalStyles = createGlobalStyle`
   }
 
   ::selection {
-    background-color: ${({ theme }) => theme.selection};
+    background-color: var(--selection);
   }
 
   :focus-visible {

@@ -24,7 +24,7 @@ const DESKTOP_QUERY = '(min-width: 64.0625em)';
 
 const Navigation = ({ onArticle }) => {
   const { t, i18n } = useTranslation();
-  const { theme, toggleTheme } = useGlobalContext();
+  const { theme, toggleTheme, returning } = useGlobalContext();
   const shouldReduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const lang = i18n.resolvedLanguage;
@@ -72,7 +72,7 @@ const Navigation = ({ onArticle }) => {
           aria-label={t('nav.home-label')}
           onClick={closeMenu}
         >
-          <Logo animated={!shouldReduceMotion} />
+          <Logo animated={!shouldReduceMotion && !returning} />
           <span aria-hidden='true'>{t('footer.name')}</span>
         </StyledBrand>
         <StyledNavLinks id='primary-navigation' $open={isOpen}>

@@ -47,7 +47,8 @@
     "greetings": {
       "morning": "おはようございます、",
       "afternoon": "こんにちは、",
-      "evening": "こんばんは、"
+      "evening": "こんばんは、",
+      "returning": "おかえりなさい、"
     },
     "name": "サトウ　ナオキ",
     "roles": [
